@@ -1,0 +1,7 @@
+Docker is a handy option for text-generation-webui, and how I host it for myself. I use [Atinoda's text-generation-webui-docker](https://github.com/Atinoda/text-generation-webui-docker) repository, but the base project comes with its own sample docker config files. You can set up even set up GPU and the [required `--extensions openai` launch params.](https://github.com/oobabooga/text-generation-webui/tree/main/extensions/openai)
+
+Mac users of homebrew can follow [these instructions](https://agi-sphere.com/install-textgen-webui-mac/)
+
+For Windows users, there's a quick note & link [within the Ooba docs](https://github.com/oobabooga/text-generation-webui/blob/main/docs/Windows-installation-guide.md), and there is also [a conversation on installing Ooba & hosting a Vicuna  LLM, with a nice walkthrough; should be readily tweakable for other LLMs](https://github.com/oobabooga/text-generation-webui/discussions/1797).
+
+I suspect on Linux it's largely a matter of configuring to use your GPU, cloning the Ooba project and Python-installing it, alongside requirements. I couldn't find a single doc on it, and I use docker on my Linux box, but I may write a guide for Linux users when I get a chance.
