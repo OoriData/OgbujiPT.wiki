@@ -1,4 +1,4 @@
-The llama-cpp-python project itself has [installation notes on its PyPI page](https://pypi.org/project/llama-cpp-python/).
+The llama-cpp-python project itself has [installation notes on its PyPI page](https://pypi.org/project/llama-cpp-python/), but with some bits missing.
 
 Windows: ["how to run llama.cpp on windows"](https://github.com/mpwang/llama-cpp-windows-guide)
 
@@ -6,20 +6,22 @@ Windows: ["how to run llama.cpp on windows"](https://github.com/mpwang/llama-cpp
 
 # My quick Linux recipe
 
+llama-cpp-python comes with its own copy of llama.cpp. Need to set build flags & ensure the wheel will be rebuilt
+
 ```shell
-git clone https://github.com/ggerganov/llama.cpp
-cd llama.cpp
-mkdir build
-cd build
-cmake .. -DLLAMA_CUBLAS=ON
-cmake --build . --config Release
-cd ..
-`python3 -m pip install -r requirements.txt`
+pip uninstall llama-cpp-python
+CMAKE_ARGS="-DLLAMA_CUBLAS=on" FORCE_CMAKE=1 pip install -U --no-cache-dir llama-cpp-python
 ```
 
-Next pip install [llama-cpp-python](https://pypi.org/project/llama-cpp-python/), and you can run it e.e. like so:
+Can then run the server e.g. like so:
 
 ```shell
 # Replace with whatever GGML module you've downloaded
-python3 -m llama_cpp.server --model /path/to/TheBloke_open-llama-7b-open-instruct-GGML/open-llama-7B-open-instruct.ggmlv3.q4_K_M.bin
+HOST=0.0.0.0 python3 -m llama_cpp.server --n_gpu_layers=40 --model /opt/mlai/cache/huggingface/dl/TheBloke_Nous-Hermes-13B-GGML/nous-hermes-13b.ggmlv3.q4_K_M.bin
 ```
+
+In my demo case `--n_gpu_layers=40` uses under 8GB of VRAM. Tweak to taste.
+
+Make sure you see `BLAS=1` in the startup flags, to confirm GPU is being used.
+
+[This issue has helpful info](https://github.com/abetlen/llama-cpp-python/issues/250).
