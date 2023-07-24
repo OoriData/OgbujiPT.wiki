@@ -27,3 +27,32 @@ hatch version micro
 This would, for example, update the project version from `0.0.1` to `0.0.2`, or from `0.0.9` to `0.0.10`. It will update your local copy of `__about__.py`, so you'll want to commit & push that, alongside the other changes.
 
 You can also use `hatch version` to [make more significant releases](https://hatch.pypa.io/latest/version/), but you'll want to be clear what you're doing.
+
+## Release on Github
+
+Pre-checklist:
+
+* Update CHANGELOG.md check README.md
+* Make sure tip of main is passing CI
+
+https://github.com/uogbuji/OgbujiPT/releases and add a new release.
+
+Set the version number (e.g. `0.3.0`) as the release name, and select to create a new tag and use the same version number. You should be able to paste in the description from CHANGELOG.md. Then click Publish.
+
+## Release on PyPI
+
+https://pypi.org/project/OgbujiPT/0.3.0/
+
+You have to have [twine](https://twine.readthedocs.io/en/stable/) installed
+
+```sh
+pip install twine
+```
+
+You also need a [`~/.pypirc` file](https://packaging.python.org/en/latest/specifications/pypirc/) with your PyPI account details.
+
+Then the actual upload:
+
+```sh
+twine upload dist/*
+```
