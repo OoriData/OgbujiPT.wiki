@@ -1,13 +1,15 @@
-A word Loom is a set of language templates for large-language model-related uses, for example prompt templates. The format is TOML.
+Word Loom is a convention for expressing language text and templates for large-language model-related uses, for example prompt templates. The format is TOML, and word looms are meant to be kept in resource directories for use in code invoking LLMs.
 
 Basic principles:
 
 1. Separation of code from natural language
-  * It must be a straightforward process to translate any natural language elements
+    * Must be a straightforward process to translate any natural language elements
 2. Composability of natural language elements
 3. Friendliness to mechanical comparisons (i.e. via `diff`)
 
 Principle \#3 motivates the choice of TOML format. Principle \#1 makes templating languages such as Jinja2 unsuitable.
+
+An example word loom:
 
 ```toml
 # Since in the root table, all prompts in this file will default to English
