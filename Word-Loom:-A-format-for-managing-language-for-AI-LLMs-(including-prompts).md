@@ -51,6 +51,11 @@ The curly braces in text values provide templating ability, and are to be replac
 
 **TODO**: Add examples of more complex prompts with e.g. nested loops, such as ReAct loops.
 
+Tips:
+
+* For VS Code users, the [Even Better TOML](https://marketplace.visualstudio.com/items?itemName=tamasfe.even-better-toml) extension is better
+* Python users: 3.11 or later builds in `tomllib`; for prior versions you can install [tomli](https://pypi.org/project/tomli/), which is API compatible
+
 ---
 
 Some useful resources for prompts in general:
