@@ -46,6 +46,9 @@ text = "pomme de terre"
 lang = "fr"
 ```
 
+The curly braces in text values provide templating ability, and are to be replaced with different text. The string between the curly braces is the marker, and can either be an identifier string or a full URL. Identifiers can refer to named items elsewhere in the same file, in an included file, or provided at runtime by the host system. A URL marker represents a service which can dynamically create the replacement text. This service gets the full word loom (with inclusions) as additional context. This can be used to implement e.g. the ReAct LLM pattern.
+
+
 **TODO**: Add examples of more complex prompts with e.g. nested loops, such as ReAct loops.
 
 ---
