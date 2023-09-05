@@ -43,6 +43,11 @@ Set the version number (e.g. `0.3.0`) as the release name, and select to create 
 
 https://pypi.org/project/OgbujiPT/0.3.0/
 
+First, Build a .whl
+```sh
+python3 -m build -w
+```
+
 You have to have [twine](https://twine.readthedocs.io/en/stable/) installed
 
 ```sh
