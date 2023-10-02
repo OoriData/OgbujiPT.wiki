@@ -1,5 +1,17 @@
 # Testing & coverage
 
+## Code formatting etc.
+
+Note: in order to pass CI, you'll also need to be lint clean. From the project dir you can just do:
+
+```sh
+ruff .
+```
+
+Our project code convention settings are in `pyproject.toml`. Of course you'll need ruff installed. `pip install ruff` should do the trick.
+
+## Automated testing & coverage
+
 We use [pytest](https://docs.pytest.org/), [pytest-cov](https://pytest-cov.readthedocs.io/) and [pytest-mock](https://pytest-mock.readthedocs.io/)
 
 ```sh
