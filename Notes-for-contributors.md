@@ -1,3 +1,11 @@
+# Set up
+
+For running the tests, working on contributions, etc, you need a virtualenv setup with the dev environment dependencies ([pytest](https://docs.pytest.org/), [pytest-cov](https://pytest-cov.readthedocs.io/), [pytest-mock](https://pytest-mock.readthedocs.io/), etc.)):
+
+```sh
+pip install ruff pytest pytest-mock pytest-asyncio pytest-cov respx pgvector asyncpg pytest-asyncio
+```
+
 # Testing & coverage
 
 ## Code formatting etc.
@@ -5,18 +13,12 @@
 Note: in order to pass CI, you'll also need to be lint clean. From the project dir you can just do:
 
 ```sh
-ruff .
+ruff check .
 ```
 
-Our project code convention settings are in `pyproject.toml`. Of course you'll need ruff installed. `pip install ruff` should do the trick.
+Our project code convention settings are in `pyproject.toml`
 
 ## Automated testing & coverage
-
-We use [pytest](https://docs.pytest.org/), [pytest-cov](https://pytest-cov.readthedocs.io/) and [pytest-mock](https://pytest-mock.readthedocs.io/)
-
-```sh
-pip install pytest-cov
-```
 
 To run the coverage tests:
 
