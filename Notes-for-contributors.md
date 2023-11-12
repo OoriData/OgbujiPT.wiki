@@ -1,12 +1,10 @@
-# Set up
+## Set up
 
 For running the tests, working on contributions, etc, you need a virtualenv setup with the dev environment dependencies ([pytest](https://docs.pytest.org/), [pytest-cov](https://pytest-cov.readthedocs.io/), [pytest-mock](https://pytest-mock.readthedocs.io/), etc.)):
 
 ```sh
 pip install ruff pytest pytest-mock pytest-asyncio pytest-cov respx pgvector asyncpg pytest-asyncio
 ```
-
-# Testing & coverage
 
 ## Code formatting etc.
 
@@ -28,9 +26,9 @@ pytest --cov=ogbujipt test
 
 You can also get other report formats by using e.g. `--cov-report=html`
 
-[A really nice guide to pytest-mock](https://changhsinlee.com/pytest-mock/)
+Note: for reasons I'm still investigating (some of the more recent developments and issues in Python packaging are [quite esoteric](https://chriswarrick.com/blog/2023/01/15/how-to-improve-python-packaging/)), some of the hatch tools such as `hatch run` are problematic. I suspect they might not like the way I rename directories during build, but I won't be compromising on that.
 
-# Releasing new versions
+## Releasing new versions
 
 For now it's pretty simple. If it's a change you want to signal to users in any way, bump the release via hatch. From the checked out repo, do e.g.
 
@@ -42,7 +40,7 @@ This would, for example, update the project version from `0.0.1` to `0.0.2`, or 
 
 You can also use `hatch version` to [make more significant releases](https://hatch.pypa.io/latest/version/), but you'll want to be clear what you're doing.
 
-## Release on Github
+### Release on Github
 
 Pre-checklist:
 
@@ -53,7 +51,7 @@ https://github.com/uogbuji/OgbujiPT/releases and add a new release.
 
 Set the version number (e.g. `0.3.0`) as the release name, and select to create a new tag and use the same version number. You should be able to paste in the description from CHANGELOG.md. Then click Publish.
 
-## Release on PyPI
+### Release on PyPI
 
 https://pypi.org/project/OgbujiPT/0.3.0/
 
