@@ -60,6 +60,11 @@ First, Build a .whl
 python3 -m build -w
 ```
 
+Then, gather a tarball
+```sh
+python3 -m build
+```
+
 You have to have [twine](https://twine.readthedocs.io/en/stable/) installed
 
 ```sh
