@@ -64,7 +64,7 @@ Set the version number (e.g. `0.3.0`) as the release name, and select to create 
 
 ### Release on PyPI
 
-https://pypi.org/project/OgbujiPT/0.3.0/
+https://pypi.org/project/OgbujiPT/
 
 First, Build a .whl
 ```sh
