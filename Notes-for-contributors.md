@@ -1,4 +1,4 @@
-## Set up
+# Set up
 
 For running the tests, working on contributions, etc, you need a virtualenv setup with the dev environment dependencies ([pytest](https://docs.pytest.org/), [pytest-cov](https://pytest-cov.readthedocs.io/), [pytest-mock](https://pytest-mock.readthedocs.io/), etc.)):
 
@@ -16,7 +16,7 @@ docker run --name mock-postgres -p 5432:5432 \
     -d ankane/pgvector
 ```
 
-## Code formatting etc.
+# Code formatting etc.
 
 Note: in order to pass CI, you'll also need to be lint clean. From the project dir you can just do:
 
@@ -27,7 +27,7 @@ NOTE: make sure you don't have anything running on port 0.0.0.0:5432
 
 Our project code convention settings are in `pyproject.toml`
 
-## Automated testing & coverage
+# Automated testing & coverage
 
 To run the coverage tests:
 
@@ -39,7 +39,7 @@ You can also get other report formats by using e.g. `--cov-report=html`
 
 Note: for reasons I'm still investigating (some of the more recent developments and issues in Python packaging are [quite esoteric](https://chriswarrick.com/blog/2023/01/15/how-to-improve-python-packaging/)), some of the hatch tools such as `hatch run` are problematic. I suspect they might not like the way I rename directories during build, but I won't be compromising on that.
 
-## Releasing new versions
+# Releasing new versions
 
 For now it's pretty simple. If it's a change you want to signal to users in any way, bump the release via hatch. From the checked out repo, do e.g.
 
@@ -51,7 +51,9 @@ This would, for example, update the project version from `0.0.1` to `0.0.2`, or 
 
 You can also use `hatch version` to [make more significant releases](https://hatch.pypa.io/latest/version/), but you'll want to be clear what you're doing.
 
-### Release on Github
+# Releases
+
+## On Github
 
 Pre-checklist:
 
@@ -62,7 +64,7 @@ https://github.com/uogbuji/OgbujiPT/releases and add a new release.
 
 Set the version number (e.g. `0.3.0`) as the release name, and select to create a new tag and use the same version number. You should be able to paste in the description from CHANGELOG.md. Then click Publish.
 
-### Release on PyPI
+## On PyPI
 
 https://pypi.org/project/OgbujiPT/
 
@@ -89,4 +91,17 @@ Then the actual upload:
 
 ```sh
 twine upload dist/*
+```
+
+## Smoke test
+
+```sh
+python3.11 -m venv $HOME/.local/venv/temp
+source $HOME/.local/venv/temp/bin/activate
+pip install --upgrade pip
+pip install ogbujipt
+python -c "import ogbujipt"
+# Make sure there's no error at this point
+deactivate
+rm -rf $HOME/.local/venv/temp
 ```
