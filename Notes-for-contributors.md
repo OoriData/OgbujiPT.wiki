@@ -66,15 +66,16 @@ Set the version number (e.g. `0.3.0`) as the release name, and select to create 
 
 https://pypi.org/project/OgbujiPT/
 
-First, Build a .whl
-```sh
-python3 -m build -w
-```
-
-Then, gather a tarball
+First, gather a tarball
 ```sh
 python3 -m build
 ```
+
+Then, Build a .whl
+```sh
+python3 -m build -w
+```
+**THESE STEPS MUST BE IN THIS ORDER. `python3 -m build` CREATES DYSFUNCTIONAL `.whl`S, BUT `python3 -m build -w` SUCCESSFULLY OVERWRITES IT WITH A FUNCTIONAL ONE**
 
 You have to have [twine](https://twine.readthedocs.io/en/stable/) installed
 
