@@ -3,7 +3,7 @@
 For running the tests, working on contributions, etc, you need a virtualenv setup with the dev environment dependencies ([pytest](https://docs.pytest.org/), [pytest-cov](https://pytest-cov.readthedocs.io/), [pytest-mock](https://pytest-mock.readthedocs.io/), etc.)):
 
 ```sh
-pip install ruff pytest pytest-mock pytest-asyncio pytest-cov respx pgvector asyncpg pytest-asyncio
+pip install build ruff pytest pytest-mock pytest-asyncio pytest-cov respx pgvector asyncpg pytest-asyncio
 ```
 
 __Mock PGVector__
@@ -70,14 +70,14 @@ https://pypi.org/project/OgbujiPT/
 
 First, gather a tarball
 ```sh
-python3 -m build
+python -m build
 ```
 
 Then, Build a .whl
 ```sh
-python3 -m build -w
+python -m build -w
 ```
-**THESE STEPS MUST BE IN THIS ORDER. `python3 -m build` CREATES DYSFUNCTIONAL `.whl`S, BUT `python3 -m build -w` SUCCESSFULLY OVERWRITES IT WITH A FUNCTIONAL ONE**
+**THESE STEPS MUST BE IN THIS ORDER. `python -m build` CREATES DYSFUNCTIONAL `.whl`S, BUT `python -m build -w` SUCCESSFULLY OVERWRITES IT WITH A FUNCTIONAL ONE**
 
 You have to have [twine](https://twine.readthedocs.io/en/stable/) installed
 
@@ -96,7 +96,7 @@ twine upload dist/*
 ## Smoke test
 
 ```sh
-python3.11 -m venv $HOME/.local/venv/temp
+python3.11 -m venv $HOME/.local/venv/temp  # Replace with full path to desired Python exe
 source $HOME/.local/venv/temp/bin/activate
 pip install --upgrade pip
 pip install ogbujipt
