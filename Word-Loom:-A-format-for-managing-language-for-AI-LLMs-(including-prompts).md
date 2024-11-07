@@ -103,7 +103,13 @@ Tips:
 
 ---
 
-Some useful resources for prompts in general:
+# Parallel work
+
+* IBM's [Prompt Declaration Language](https://github.com/IBM/prompt-declaration-language) [mid 2024]
+
+# Prompting, in general
+
+Some useful resources for prompts in general
 
 * [The Art of Prompt Design: Use Clear Syntax](https://towardsdatascience.com/the-art-of-prompt-design-use-clear-syntax-4fc846c1ebd5) | [The Art of Prompt Design: Prompt Boundaries and Token Healing](https://towardsdatascience.com/the-art-of-prompt-design-prompt-boundaries-and-token-healing-3b2448b0be38)
 
