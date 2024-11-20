@@ -3,7 +3,7 @@
 For running the tests, working on contributions, etc, you need a virtualenv setup with the dev environment dependencies ([pytest](https://docs.pytest.org/), [pytest-cov](https://pytest-cov.readthedocs.io/), [pytest-mock](https://pytest-mock.readthedocs.io/), etc.)):
 
 ```sh
-pip install build ruff pytest pytest-mock pytest-asyncio pytest-cov respx pgvector asyncpg pytest-asyncio
+pip install build pip install twine ruff pytest pytest-mock pytest-asyncio pytest-cov respx pgvector asyncpg pytest-asyncio
 ```
 
 __Mock PGVector__
@@ -62,36 +62,11 @@ Pre-checklist:
 
 https://github.com/uogbuji/OgbujiPT/releases and add a new release.
 
-Set the version number (e.g. `0.3.0`) as the release name, and select to create a new tag and use the same version number. You should be able to paste in the description from CHANGELOG.md. Then click Publish.
+Set the version number (e.g. `v0.10.0`) as the release name, and select to create a new tag and use the same version number. You should be able to paste in the description from CHANGELOG.md. Then click Publish.
 
-## On PyPI
+## Official PyPI publish on GH Release
 
-https://pypi.org/project/OgbujiPT/
-
-First, gather a tarball
-```sh
-python -m build
-```
-
-Then, Build a .whl
-```sh
-python -m build -w
-```
-**THESE STEPS MUST BE IN THIS ORDER. `python -m build` CREATES DYSFUNCTIONAL `.whl`S, BUT `python -m build -w` SUCCESSFULLY OVERWRITES IT WITH A FUNCTIONAL ONE**
-
-You have to have [twine](https://twine.readthedocs.io/en/stable/) installed
-
-```sh
-pip install twine
-```
-
-You also need a [`~/.pypirc` file](https://packaging.python.org/en/latest/specifications/pypirc/) with your PyPI account details.
-
-Then the actual upload:
-
-```sh
-twine upload dist/*
-```
+[Automatic on GH release](https://github.com/OoriData/OgbujiPT/issues/90). Updates https://pypi.org/project/OgbujiPT/
 
 ## Smoke test
 
@@ -104,4 +79,41 @@ python -c "import ogbujipt"
 # Make sure there's no error at this point
 deactivate
 rm -rf $HOME/.local/venv/temp
+```
+
+## OBSOLETE Publishing steps
+
+First, gather a tarball
+```sh
+python -m build
+```
+
+Then, Build a .whl
+```sh
+python -m build -w
+```
+**THESE STEPS MUST BE IN THIS ORDER. `python -m build` CREATES DYSFUNCTIONAL `.whl`S, BUT `python -m build -w` SUCCESSFULLY OVERWRITES IT WITH A FUNCTIONAL ONE**
+
+Have to have [twine](https://twine.readthedocs.io/en/stable/) installed:
+
+```sh
+pip install twine
+```
+
+You also need a [`~/.pypirc` file](https://packaging.python.org/en/latest/specifications/pypirc/) with your PyPI account details.
+
+## OBSOLETE Test distribution upload
+
+```sh
+twine upload --repository testpypi dist/*
+```
+
+Make sure things look good at https://test.pypi.org/project/OgbujiPT/
+
+## OBSOLETE Official distribution upload
+
+Then the actual upload:
+
+```sh
+twine upload dist/*
 ```
