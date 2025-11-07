@@ -1,12 +1,12 @@
 # Set up
 
-For running the tests, working on contributions, etc, you need a virtualenv setup with the dev environment dependencies ([pytest](https://docs.pytest.org/), [pytest-cov](https://pytest-cov.readthedocs.io/), [pytest-mock](https://pytest-mock.readthedocs.io/), etc.)):
+For running the tests, working on contributions, etc, you need a virtualenv setup with the dev environment dependencies ([pytest](https://docs.pytest.org/), [pytest-cov](https://pytest-cov.readthedocs.io/), [pytest-mock](https://pytest-mock.readthedocs.io/), etc.—see pyproject.toml)):
 
 ```sh
-pip install build pip install twine ruff pytest pytest-mock pytest-asyncio pytest-cov respx pgvector asyncpg pytest-asyncio
+pip install -U ".[dev]"
 ```
 
-__Mock PGVector__
+## Mock PGVector
 
 OgbujiPT utilizes a docker image of [PGVector](https://github.com/pgvector/pgvector) an open-source vector similarity search for Postgres. To set up for testing, you can just do:
 ```sh
